@@ -63,14 +63,19 @@ code (4–5 s, under 0.5 GB). The conversion is stored beside them in the models
 ## Checked
 
 Measured on 2026-12-18 on an M5 Max (128 GB, macOS 27.4) with Gaea 1.17.0, using the local signed bundle through Gaea's
-release stand-in (`tools/acceptance-flito.sh`): **25 passed, 0 failed.** The evidence is in
-`/Volumes/DEV_VOL1/Evidence/flito-0.1.0/`.
+release stand-in (`tools/acceptance-flito.sh`), starting from an **empty models root**: **26 passed, 0 failed.** The
+evidence is in `/Volumes/DEV_VOL1/Evidence/flito-0.1.0-fresh/`.
 
-- The offer is named-only, carries the AMLR licence and attribution, and is refused without the licence accepted.
+- Gaea downloaded every source. The signed worker converted Apple's checkpoints itself, and its conversion is byte-identical
+  to the reference conversion.
+- The offer is named-only and carries the AMLR licence and attribution. A request naming it is refused until the operator
+  enables it. Without the licence accepted, a request is refused with `terms_not_accepted`.
 - The fox photo (background removed), TRELLIS's elephant (already cut out) and the fox with `background: keep` each
   give a GLB whose model buffers are **byte for byte** `flito-inproc`'s. `flito-inproc` runs the same packages,
   cut-out step and request in-process.
-- The same request twice gives the same bytes. `texture: none` writes no colours. A uniform grey picture fails as a bad
+- `flito-inproc`'s GLB is byte-identical to mlx-flito-swift's own gated build (`flito-smoke e2e`, the elephant at seed
+  7), so the chain from Apple's goldens to Gaea is unbroken.
+- A request without `max_faces` gets 300,000. The same request twice gives the same bytes. `texture: none` writes no colours. A uniform grey picture fails as a bad
   request, and the next job is unaffected.
 - An atlas, a texture size, another resolution, and too few or too many faces are each refused at submit.
 - Every GPP session passes `tools/validate.py`.
@@ -105,6 +110,18 @@ tools/acceptance-flito.sh <short-work-dir> <evidence-dir>
 - `release.sh` (or the `release` workflow on a `v*` tag) builds, checks, notarizes and publishes the release assets.
 
 `FLITO_SWIFT_PATH` and `GAEA_PLUGIN_KIT_PATH` build against local checkouts.
+
+## CI secrets
+
+The release workflow signs with Developer ID and notarizes. It reads four organization secrets on xocialize-code (visible
+to every repo): `DEVELOPER_ID_P12_BASE64`, `DEVELOPER_ID_P12_PASSWORD`, `NOTARY_APPLE_ID` and `NOTARY_APP_PASSWORD`
+(Gaea's `Docs/Signing secrets.md`).
+
+## Notarization
+
+`release.sh` notarizes with the notarytool keychain profile `mlx-notary` (`NOTARY_PROFILE`). The workflow stores that
+profile in its temporary keychain. Run locally without the profile, `release.sh` publishes a pre-release marked
+"signed, not notarized".
 
 ## Versions
 
