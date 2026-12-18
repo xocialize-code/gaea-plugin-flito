@@ -64,7 +64,8 @@ code (4–5 s, under 0.5 GB). The conversion is stored beside them in the models
 
 Measured on 2026-12-18 on an M5 Max (128 GB, macOS 27.4) with Gaea 1.17.0, using the local signed bundle through Gaea's
 release stand-in (`tools/acceptance-flito.sh`), starting from an **empty models root**: **26 passed, 0 failed.** The
-evidence is in `/Volumes/DEV_VOL1/Evidence/flito-0.1.0-fresh/`.
+evidence is in `/Volumes/DEV_VOL1/Evidence/flito-0.1.0-fresh/`. The notarized v0.1.0 release, installed from GitHub (`REPO_FROM=github`), also passed
+26 of 26 (`/Volumes/DEV_VOL1/Evidence/flito-0.1.0-github/`).
 
 - Gaea downloaded every source. The signed worker converted Apple's checkpoints itself, and its conversion is byte-identical
   to the reference conversion.
